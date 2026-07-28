@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashback Booth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Caveat:wght@400;600;700&family=DM+Serif+Display:ital@0;1&family=Kalam:wght@400;700&family=Pacifico&family=Playfair+Display:ital@1&family=Poppins:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1 class="brand">FLASHBACK BOOTH</h1>
+    <p class="tagline"><span class="spark">&#10022;</span> polaroid selfies, mixtape mood <span class="spark">&#10022;</span></p>
+  </header>
+
+  <div class="camera">
+    <div class="brand-plate">MODEL FB&#8209;76 &middot; INSTANT COLOR</div>
+    <div class="viewfinder" id="viewfinder">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas class="frame-overlay" id="frameOverlay" width="600" height="600" aria-hidden="true"></canvas>
+      <div id="uploadFallback">
+        <p>Camera's not available in this window. Upload a selfie instead and we'll still make it groovy.</p>
+        <label class="btn" style="cursor:pointer;">
+          choose photo
+          <input type="file" accept="image/*" id="fileInput" style="display:none;">
+        </label>
+      </div>
+      <div class="flash" id="flash"></div>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </div>
+
+    <div class="filter-dial" id="filterDial"></div>
+
+    <div class="bottom-row">
+      <div class="lens-info">f/2.8<br>50mm</div>
+      <button class="shutter" id="shutterBtn" aria-label="Take photo"></button>
+      <div class="timer-control">
+        <div class="timer-menu" id="timerMenu" aria-label="Self timer"></div>
+        <button class="timer-btn" id="timerBtn" aria-label="Choose self timer" title="Self timer">&#9201;</button>
+        <span class="timer-label" id="timerLabel">off</span>
+      </div>
+      <button class="flip-btn" id="flipBtn" aria-label="Flip camera" title="Flip camera">&#8635;</button>
+    </div>
+
+    <p class="frame-label">choose your frame</p>
+    <div class="frame-picker" id="framePicker" aria-label="Frame styles"></div>
+    <p class="frame-label">frame colour</p>
+    <div class="frame-swatches" id="frameSwatches" aria-label="Frame colours"></div>
+  </div>
+
+  <div class="editor" id="editor">
+    <div class="polaroid-shell">
+      <canvas id="editCanvas" width="600" height="720"></canvas>
+      <div class="develop-veil" id="developVeil"></div>
+    </div>
+    <input type="text" maxlength="40" placeholder="write a caption..." class="caption-input" id="captionInput">
+    <p class="tool-label sticker-label">stickers — tap to add</p>
+    <div class="sticker-tray" id="stickerTray" aria-label="Stickers"></div>
+    <div class="editor-tools">
+      <div>
+        <label class="tool-label" for="fontSelect">caption font</label>
+        <select class="tool-select" id="fontSelect" aria-label="Caption font"></select>
+      </div>
+      <div>
+        <label class="tool-label" for="captionStyle">caption vibe</label>
+        <select class="tool-select" id="captionStyle" aria-label="Caption style">
+          <option value="normal">Clean</option>
+          <option value="shadow">Drop shadow</option>
+          <option value="outline">Outlined</option>
+          <option value="bubble">Bubble pop</option>
+        </select>
+      </div>
+    </div>
+    <div class="editor-actions">
+      <button class="btn" id="retakeBtn">retake</button>
+      <button class="btn primary" id="saveBtn">keep this shot</button>
+    </div>
+  </div>
+
+  <div class="gallery-wrap">
+    <p class="gallery-title">the clothesline</p>
+    <div class="clothesline" id="clothesline">
+      <span class="empty-line">your kept shots will hang out here</span>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
